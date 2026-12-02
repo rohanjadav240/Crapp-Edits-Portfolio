@@ -104,19 +104,6 @@ export default function App() {
         }
       })
 
-      gsap.to('.hero3d', {
-        y: 110,
-        scale: 0.92,
-        rotationZ: 3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        }
-      })
-
       gsap.to('.hero-scroll-cue', {
         y: 35,
         opacity: 0,

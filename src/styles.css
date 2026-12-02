@@ -109,7 +109,13 @@ button {
 }
 
 .redsec {
-  background: var(--r);
+  background-color: var(--r);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(255, 130, 135, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(16, 16, 16, 0.16) 0%, transparent 50%),
+    radial-gradient(rgba(16, 16, 16, 0.11) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #FF2028 0%, #c90f16 100%);
+  background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
   color: var(--k)
 }
 
@@ -259,16 +265,29 @@ button {
   letter-spacing: .04em;
   text-decoration: none;
   border: 2px solid var(--k);
+  border-radius: 10px;
   position: relative;
   overflow: hidden;
   z-index: 0;
-  transition: color .3s;
+  transition: color .3s, transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
 .hero .btn {
-  padding: 13px 22px;
+  padding: 14px 24px;
   font-size: 14px;
   line-height: 1.2;
+}
+
+.btn-icon {
+  transition: transform .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:hover .btn-icon {
+  transform: translate(2px, -2px);
 }
 
 .btn::before {
@@ -288,7 +307,8 @@ button {
 .btn-red {
   background: var(--r);
   color: var(--w);
-  border-color: var(--r)
+  border-color: var(--r);
+  box-shadow: 0 10px 26px rgba(255, 32, 40, .28);
 }
 
 .btn-red::before {
@@ -296,11 +316,13 @@ button {
 }
 
 .btn-red:hover {
-  border-color: var(--k)
+  border-color: var(--k);
+  box-shadow: 0 14px 32px rgba(16, 16, 16, .22);
 }
 
 .btn-ghost:hover {
-  color: var(--w)
+  color: var(--w);
+  box-shadow: 0 12px 28px rgba(16, 16, 16, .16);
 }
 
 .btn-black {
@@ -319,22 +341,44 @@ button {
 /* hero */
 .hero {
   position: relative;
-  min-height: clamp(640px, 92svh, 880px);
+  min-height: clamp(540px, 78svh, 760px);
   display: flex;
   align-items: center;
-  padding: 110px var(--rail) 60px;
+  padding: 120px var(--rail) 72px;
+  background-color: var(--w);
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(255, 32, 40, 0.085) 0%, rgba(255, 32, 40, 0.02) 38%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q 30 25, 60 60 T 120 60' fill='none' stroke='%23101010' stroke-opacity='0.045' stroke-width='1.2'/%3E%3Cpath d='M0 100 Q 30 65, 60 100 T 120 100' fill='none' stroke='%23101010' stroke-opacity='0.03' stroke-width='1'/%3E%3Cpath d='M0 20 Q 30 -15, 60 20 T 120 20' fill='none' stroke='%23101010' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
   overflow: hidden
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--r);
+  box-shadow: 0 0 0 0 rgba(255, 32, 40, 0.65);
+  animation: pulseDot 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 32, 40, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 32, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 32, 40, 0); }
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
-  max-width: min(56%, 720px)
+  width: 100%;
+  max-width: 1100px
 }
 
 .hero-title {
-  font-size: clamp(56px, 6.4vw, 108px);
-  margin-bottom: 24px
+  font-size: clamp(64px, 9.2vw, 148px);
+  margin-bottom: 28px
 }
 
 .line {
@@ -367,43 +411,10 @@ button {
 }
 
 .lede {
-  font-size: clamp(18px, 1.5vw, 21px);
-  max-width: 560px;
-  margin-bottom: 32px;
+  font-size: clamp(18px, 1.45vw, 22px);
+  max-width: 600px;
+  margin-bottom: 34px;
   color: #333
-}
-
-.hero3d {
-  position: absolute;
-  right: var(--rail);
-  top: 0px;
-  bottom: 0;
-  width: min(46%, 620px);
-  z-index: 1;
-  will-change: transform;
-}
-
-.hero3d.fallback {
-  display: grid;
-  place-items: center
-}
-
-.hero3d.fallback i {
-  position: absolute;
-  width: 55%;
-  aspect-ratio: 16/10;
-  background: var(--k);
-  border: 10px solid var(--k);
-  box-shadow: inset 0 0 0 40px var(--g)
-}
-
-.hero3d.fallback i:nth-child(1) {
-  background: var(--r);
-  transform: translate(10%, -40%) rotate(6deg)
-}
-
-.hero3d.fallback i:nth-child(3) {
-  transform: translate(25%, 40%) rotate(-5deg)
 }
 
 /* hero scroll cue */
@@ -481,6 +492,11 @@ button {
 .showreel-section {
   position: relative;
   overflow: hidden;
+  background-color: #09090c;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 32, 40, 0.1) 0%, transparent 62%),
+    url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 0 L36 18 L18 36 L0 18 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.032' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 36px 36px;
 }
 
 .showreel-ambient-glow {
@@ -510,15 +526,56 @@ button {
   margin-inline: auto;
   aspect-ratio: 16/9;
   background: #1b1b1b;
-  border: 2px solid var(--w);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
   transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
 }
 
 .reel:hover {
   border-color: var(--r);
-  box-shadow: 0 25px 70px rgba(255, 32, 40, 0.3);
+  box-shadow: 0 28px 80px rgba(255, 32, 40, 0.32);
+}
+
+.reel-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(16, 16, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #fff;
+}
+
+.play-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 32, 40, 0.65);
+  animation: playRingPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes playRingPulse {
+  0% { transform: scale(0.86); opacity: 0.9; }
+  100% { transform: scale(1.55); opacity: 0; }
 }
 
 .reel img {
@@ -588,18 +645,20 @@ button {
 }
 
 .chip {
-  padding: 5px 11px;
-  font-size: 12px;
+  padding: 7px 15px;
+  font-size: 12.5px;
   letter-spacing: .02em;
-  border: 1.5px solid var(--k);
+  border: 1.5px solid rgba(16, 16, 16, 0.22);
+  border-radius: 999px;
   font-family: 'Space Grotesk';
   font-weight: 700;
   cursor: pointer;
-  transition: background .16s, color .16s, border-color .16s, transform .12s;
+  transition: background .18s, color .18s, border-color .18s, transform .12s, box-shadow .18s;
 }
 
 .chip:hover {
   background-color: var(--k);
+  border-color: var(--k);
   color: var(--w);
 }
 
@@ -609,7 +668,9 @@ button {
 
 .chip.on {
   background: var(--k);
+  border-color: var(--k);
   color: var(--w);
+  box-shadow: 0 6px 18px rgba(16, 16, 16, 0.16);
 }
 
 .grid {
@@ -653,7 +714,29 @@ button {
   aspect-ratio: 9/16;
   background: var(--k);
   border: 2px solid var(--k);
-  overflow: hidden
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  opacity: .55;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+.card:hover .thumb {
+  border-color: var(--r);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+}
+
+.card:hover .thumb::after {
+  opacity: .8;
 }
 
 .thumb img {
@@ -725,7 +808,24 @@ button {
   color: var(--m)
 }
 
+/* portfolio */
+#work {
+  background-color: #fcfcfd;
+  background-image:
+    radial-gradient(circle at 12% 88%, rgba(255, 32, 40, 0.045) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L20 0 L40 20 M0 40 L20 20 L40 40' fill='none' stroke='%23101010' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 44px 44px;
+}
+
 /* process */
+#process {
+  background-color: #0d0d10;
+  background-image:
+    radial-gradient(circle at 88% 22%, rgba(255, 32, 40, 0.09) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='2' fill='%23ff2028' fill-opacity='0.14'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 80px 80px;
+}
+
 .process-list {
   list-style: none;
   position: relative;
@@ -772,6 +872,17 @@ button {
   align-items: center;
   gap: 32px;
   width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 22px 28px;
+  transition: border-color .3s ease, background .3s ease, transform .3s ease;
+}
+
+.process-list li:hover .step-body {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 32, 40, 0.45);
+  transform: translateX(6px);
 }
 
 .step-n {
@@ -790,8 +901,10 @@ button {
 }
 
 .process-list li:hover .step-n {
+  background: var(--r);
   border-color: var(--r);
-  box-shadow: 0 0 20px rgba(255, 32, 40, 0.7);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(255, 32, 40, 0.7);
 }
 
 .process-list h2,
@@ -806,6 +919,14 @@ button {
 }
 
 /* about */
+.about {
+  background-color: var(--w);
+  background-image:
+    radial-gradient(circle at 85% 75%, rgba(255, 32, 40, 0.05) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 96 A 96 96 0 0 1 96 0' fill='none' stroke='%23101010' stroke-opacity='0.04' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 96px 96px;
+}
+
 .about .wordmark {
   font-size: .45em;
   margin-left: .2em;
@@ -830,13 +951,27 @@ button {
   line-height: 1.32
 }
 
+.facts {
+  display: grid;
+  gap: 12px;
+}
+
 .facts div {
-  border-top: 2px solid var(--k);
-  padding: 16px 0;
+  background: #f6f6f8;
+  border: 1px solid rgba(16, 16, 16, 0.08);
+  border-radius: 12px;
+  padding: 16px 20px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px
+  gap: 16px;
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.facts div:hover {
+  border-color: var(--k);
+  transform: translateX(4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
 }
 
 .facts dt {
@@ -869,11 +1004,18 @@ button {
   align-items: center;
   gap: 10px;
   background-color: var(--w);
-  padding: 15px 18px;
+  padding: 16px 20px;
   font-size: 13px;
   letter-spacing: .03em;
   width: 100%;
   box-sizing: border-box;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+.contact-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
 }
 
 .contact-btn svg {
@@ -922,6 +1064,7 @@ code {
   align-items: center;
   padding: 28px var(--rail);
   background: var(--k);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #fff;
   font-size: 14px
 }
@@ -1155,12 +1298,6 @@ code {
     white-space: nowrap;
   }
 
-  /* ── 3D canvas mobile (hidden) ── */
-  .hero3d {
-    display: none;
-  }
-
-
   @keyframes hintPulse {
 
     0%,
@@ -1253,22 +1390,25 @@ code {
   .process-list li {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px
+    gap: 6px;
+    width: 100%;
   }
 
   .step-body {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 8px;
+    padding: 18px 20px;
+    min-width: 0;
   }
 
   .process-list h2,
   .process-list h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(14.5px, 4.6vw, 18px);
+    font-size: clamp(16px, 4.3vw, 21px);
     font-weight: 800;
-    letter-spacing: -.06em;
-    line-height: 1.1;
-    white-space: nowrap;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    white-space: normal;
   }
 
   .process-list p {
@@ -1282,7 +1422,7 @@ code {
   }
 
   .facts div {
-    padding: 12px 0;
+    padding: 14px 16px;
   }
 
   .contact-links {

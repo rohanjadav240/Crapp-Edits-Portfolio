@@ -1,17 +1,13 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, Instagram, Mail, MessageCircle, Phone, Play } from 'lucide-react'
 import { categories, process, projects, site, type Project, type VideoSource } from '../data/site'
 import { VideoModal } from './VideoModal'
-
-const Hero3D = lazy(() => import('./Hero3D'))
-const hasWebGL = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false } }
 
 export function Wordmark() {
   return <span className="wordmark"><span className="wm-crapp">CRAPP</span><span className="wm-media">MEDIA</span></span>
 }
 
 export function Hero({ go, open }: { go: boolean; open?: (t: string, v?: VideoSource | null) => void }) {
-  const [webgl] = useState(hasWebGL)
   const { poster, video } = site.showreel
   return (
     <section className={`hero light ${go ? 'go' : ''}`} id="top">
@@ -23,7 +19,10 @@ export function Hero({ go, open }: { go: boolean; open?: (t: string, v?: VideoSo
         </h1>
         <p className="lede">Creating cinematic visuals and compelling stories that elevate your brand identity.</p>
         <div className="btn-row">
-          <a className="btn btn-red" href="#work">Explore our work</a>
+          <a className="btn btn-red" href="#work">
+            <span>Explore our work</span>
+            <ArrowUpRight size={17} className="btn-icon" />
+          </a>
           <a className="btn btn-ghost" href="#contact">Start a project</a>
         </div>
       </div>
@@ -35,10 +34,6 @@ export function Hero({ go, open }: { go: boolean; open?: (t: string, v?: VideoSo
           <span className="play"><Play size={30} fill="currentColor" /></span>
         </button>
       </div>
-
-      {webgl ? <Suspense fallback={null}><Hero3D /></Suspense> : (
-        <div className="hero3d fallback" aria-hidden="true"><i /><i /><i /></div>
-      )}
     </section>
   )
 }
@@ -52,6 +47,8 @@ export function Showreel({ open }: { open: (t: string, v?: VideoSource | null) =
       <div className="reel-container">
         <button className="reel" onClick={() => open('CRAPP MEDIA Showreel', video)} aria-label="Play showreel">
           {poster ? <img src={poster} alt="Showreel poster" loading="lazy" /> : <span className="reel-ph"><b>CRAPP</b><em>placeholder poster — add yours in site.ts</em></span>}
+          <span className="reel-badge" aria-hidden="true"><span className="pulse-dot" /> 4K SHOWREEL</span>
+          <span className="play-ring" aria-hidden="true" />
           <span className="play"><Play size={34} fill="currentColor" /></span>
         </button>
       </div>

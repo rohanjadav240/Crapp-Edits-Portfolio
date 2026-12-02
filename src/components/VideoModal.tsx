@@ -42,7 +42,7 @@ export function VideoModal({ open, title, video, onClose }: Props) {
             initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, scale: 0.98 }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-bar"><span className="modal-title">{title}</span>
               <button className="icon-btn" onClick={onClose} aria-label="Close video"><X size={22} /></button></div>
-            <div className="modal-stage">
+            <div className={`modal-stage ${video?.type === 'mp4' ? 'is-mp4' : 'is-embed'}`}>
               {!video ? (
                 <p className="modal-empty">No video connected yet.<br /><span>Add a YouTube, Vimeo or MP4 source in <code>src/data/site.ts</code>.</span></p>
               ) : video.type === 'mp4' ? (
